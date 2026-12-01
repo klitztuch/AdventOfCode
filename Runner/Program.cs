@@ -55,7 +55,7 @@ static void Run(DayInfo info)
     var input = files.ReadInput();
     if (input is null)
     {
-        Console.WriteLine($"  Missing input: {Path.GetRelativePath(AppContext.BaseDirectory, files.InputPath)}");
+        Console.WriteLine($"  Missing input: {Path.GetRelativePath(Environment.CurrentDirectory, files.InputPath)}");
         return;
     }
 
