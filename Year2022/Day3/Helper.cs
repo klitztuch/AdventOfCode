@@ -1,10 +1,11 @@
+using AdventOfCode;
 namespace Year2022.Day3;
 
 public static class Helper
 {
-    public static string[] File2StringArray(string inputfile)
+    public static string[] ParseStringArray(string input)
     {
-        return File.ReadAllLines(inputfile);
+        return input.Lines();
     }
 
     public static int Item2Points(string item)

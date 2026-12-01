@@ -1,13 +1,14 @@
+using AdventOfCode;
 using Year2022.Day2.Model;
 
 namespace Year2022.Day2;
 
 public static class Helper
 {
-    public static Move[] File2Moves(string input)
+    public static Move[] ParseMoves(string input)
     {
         var moves = new List<Move>();
-        foreach (var move in File.ReadAllLines(input))
+        foreach (var move in input.Lines())
         {
             var splitMove = move.ToCharArray();
             var opponentMove = (OpponentMove)splitMove[0];

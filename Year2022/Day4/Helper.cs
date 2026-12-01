@@ -1,10 +1,11 @@
+using AdventOfCode;
 namespace Year2022.Day4;
 
 public static class Helper
 {
-    public static Tuple<IEnumerable<int>, IEnumerable<int>>[] File2EnumerableTuples(string input)
+    public static Tuple<IEnumerable<int>, IEnumerable<int>>[] ParseEnumerableTuples(string input)
     {
-        var file = File.ReadAllLines(input).Select(o =>
+        var file = input.Lines().Select(o =>
         {
             var first = o.Split(',').First();
             var second = o.Split(',').Last();
