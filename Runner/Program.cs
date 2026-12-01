@@ -1,16 +1,8 @@
 ﻿using System.Diagnostics;
-using System.Reflection;
 using AdventOfCode;
 using Runner;
 
-// Usage:
-//   Runner                 -> latest available day
-//   Runner all             -> every day of every year
-//   Runner <year>          -> all days of one year
-//   Runner <year> <day>    -> a single day
-// Input is read from Input/<year>/day<day>.txt, answers are checked against Input/<year>/day<day>.answers.
-
-var days = DiscoverDays();
+var days = DayDiscovery.DiscoverDays();
 if (days.Count == 0)
 {
     Console.WriteLine("No IDay implementations found.");
@@ -98,19 +90,3 @@ static void RunPart(string name, Func<Answer> part, string? expected)
     }
 }
 
-static List<DayInfo> DiscoverDays()
-{
-    // The year projects are referenced but never used directly in code, so the compiler
-    // drops the reference - load the assemblies explicitly from the output directory.
-    var assemblies = Directory.GetFiles(AppContext.BaseDirectory, "Year*.dll")
-        .Select(path => Assembly.Load(AssemblyName.GetAssemblyName(path)));
-
-    return assemblies
-        .SelectMany(a => a.GetTypes())
-        .Where(t => t is { IsClass: true, IsAbstract: false } && typeof(IDay).IsAssignableFrom(t))
-        .Select(t => (Type: t, Attr: t.GetCustomAttribute<DayAttribute>()))
-        .Where(x => x.Attr is not null)
-        .Select(x => new DayInfo(x.Attr!.Year, x.Attr.Day, x.Type))
-        .OrderBy(d => d.Year).ThenBy(d => d.Day)
-        .ToList();
-}

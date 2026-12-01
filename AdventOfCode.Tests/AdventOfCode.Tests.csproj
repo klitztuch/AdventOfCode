@@ -17,11 +17,9 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\AdventOfCode.Core\AdventOfCode.Core.csproj" />
-    <!-- Picks up new year projects automatically -->
     <ProjectReference Include="..\Year*\Year*.csproj" />
   </ItemGroup>
   <ItemGroup>
-    <!-- Local, git-ignored puzzle files shared with the runner -->
     <None Include="..\Runner\Input\**\*" LinkBase="Input" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>
