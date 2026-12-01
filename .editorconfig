@@ -1,0 +1,7 @@
+root = true
+
+[*.cs]
+# Regex timeouts are irrelevant for puzzle inputs
+dotnet_diagnostic.S6444.severity = suggestion
+# TODOs mark unfinished puzzles on purpose
+dotnet_diagnostic.S1135.severity = suggestion
