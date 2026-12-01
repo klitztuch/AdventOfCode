@@ -2,7 +2,7 @@ using System.Data.SqlTypes;
 
 namespace Year2021.Day1
 {
-    public class Part2
+    public static class Part2
     {
         public static int Calculate(int[] measurements)
         {

@@ -12,9 +12,10 @@ public static class Part2
         var duplicates = new List<string>();
         foreach (var group in groups)
         {
-            var firstBytes = Encoding.ASCII.GetBytes(group.FirstOrDefault());
-            var secondBytes = Encoding.ASCII.GetBytes(group.Skip(1).FirstOrDefault());
-            var thirdBytes = Encoding.ASCII.GetBytes(group.Skip(2).FirstOrDefault());
+            var members = group.ToArray();
+            var firstBytes = Encoding.ASCII.GetBytes(members[0]);
+            var secondBytes = Encoding.ASCII.GetBytes(members[1]);
+            var thirdBytes = Encoding.ASCII.GetBytes(members[2]);
 
             duplicates.Add(Encoding.ASCII.GetString(firstBytes.Intersect(secondBytes).Intersect(thirdBytes).ToArray()));
         }

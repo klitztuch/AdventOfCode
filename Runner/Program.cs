@@ -1,6 +1,7 @@
 ﻿using System.Diagnostics;
 using System.Reflection;
 using AdventOfCode;
+using Runner;
 
 // Usage:
 //   Runner                 -> latest available day
@@ -106,5 +107,3 @@ static List<DayInfo> DiscoverDays()
         .OrderBy(d => d.Year).ThenBy(d => d.Day)
         .ToList();
 }
-
-record DayInfo(int Year, int Day, Type Type);

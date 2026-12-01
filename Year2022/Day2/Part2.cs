@@ -2,7 +2,7 @@ using Year2022.Day2.Model;
 
 namespace Year2022.Day2;
 
-public class Part2
+public static class Part2
 {
     public static int Calculate(Move[] moves)
     {

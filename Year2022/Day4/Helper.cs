@@ -7,12 +7,13 @@ public static class Helper
     {
         var file = input.Lines().Select(o =>
         {
-            var first = o.Split(',').First();
-            var second = o.Split(',').Last();
-            int.TryParse(first.Split('-').First(), out int firstStart);
-            int.TryParse(first.Split('-').Last(), out int firstEnd);
-            int.TryParse(second.Split('-').First(), out int secondStart);
-            int.TryParse(second.Split('-').Last(), out int secondEnd);
+            var pair = o.Split(',');
+            var first = pair[0].Split('-');
+            var second = pair[1].Split('-');
+            int.TryParse(first[0], out int firstStart);
+            int.TryParse(first[1], out int firstEnd);
+            int.TryParse(second[0], out int secondStart);
+            int.TryParse(second[1], out int secondEnd);
             return new Tuple<IEnumerable<int>, IEnumerable<int>>(
             Enumerable.Range(firstStart, firstEnd - firstStart + 1),
             Enumerable.Range(secondStart, secondEnd - secondStart + 1)

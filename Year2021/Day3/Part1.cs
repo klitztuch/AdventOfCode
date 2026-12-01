@@ -9,7 +9,7 @@ namespace Year2021.Day3
     {
         public static int Calculate(BitArray[] input)
         {
-            var bitLength = input.First().Length;
+            var bitLength = input[0].Length;
             var gamma = 0;
             var epsilon = 0;
             var gammaCount = new int[bitLength];
@@ -67,7 +67,6 @@ namespace Year2021.Day3
             
             int[] gammaArray = new int[1];
             gammaBinary.CopyTo(gammaArray, 0);
-            // epsilonBinary.CopyTo(array, 1);
             int[] epsilonArray = new int[1];
             epsilonBinary.CopyTo(epsilonArray, 0);
             gamma = gammaArray[0];

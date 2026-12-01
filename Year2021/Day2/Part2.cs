@@ -25,7 +25,7 @@ namespace Year2021.Day2
                         aim -= command.Steps;
                         break;
                     default:
-                        throw new ArgumentOutOfRangeException();
+                        throw new ArgumentOutOfRangeException(nameof(commands), command.Movement, "Unknown movement");
                 }
             }
 
