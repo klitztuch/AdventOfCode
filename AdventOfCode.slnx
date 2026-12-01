@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="AdventOfCode.Core/AdventOfCode.Core.csproj" />
+  <Project Path="Runner/Runner.csproj" />
+  <Project Path="Year2021/Year2021.csproj" />
+  <Project Path="Year2022/Year2022.csproj" />
+  <Project Path="Year2025/Year2025.csproj" />
+</Solution>
