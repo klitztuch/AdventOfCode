@@ -2,7 +2,7 @@
 using System.Collections;
 using System.Linq;
 
-namespace Day3
+namespace Year2021.Day3
 {
 
     public static class Part1

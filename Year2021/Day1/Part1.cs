@@ -1,4 +1,4 @@
-﻿namespace Day1
+﻿namespace Year2021.Day1
 {
     public static class Part1
     {

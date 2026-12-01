@@ -1,14 +1,15 @@
+using AdventOfCode;
 using System.Collections;
 using System.IO;
 using System.Linq;
 
-namespace Day3
+namespace Year2021.Day3
 {
     public static class Helper
     {
-        public static BitArray[] File2BitArrays(string fileName)
+        public static BitArray[] ParseBitArrays(string input)
         {
-            return File.ReadAllLines(fileName).Select(o =>
+            return input.Lines().Select(o =>
             {
                 var bitArray = new BitArray(o.Length);
                 for (int i = 0; i < o.Length; i++)

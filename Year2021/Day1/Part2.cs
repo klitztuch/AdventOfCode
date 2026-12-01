@@ -1,6 +1,6 @@
 using System.Data.SqlTypes;
 
-namespace Day1
+namespace Year2021.Day1
 {
     public class Part2
     {
