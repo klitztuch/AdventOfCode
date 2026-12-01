@@ -10,8 +10,7 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\AdventOfCode.Core\AdventOfCode.Core.csproj" />
-    <ProjectReference Include="..\Year2021\Year2021.csproj" />
-    <ProjectReference Include="..\Year2022\Year2022.csproj" />
-    <ProjectReference Include="..\Year2025\Year2025.csproj" />
+    <!-- Picks up new year projects automatically -->
+    <ProjectReference Include="..\Year*\Year*.csproj" />
   </ItemGroup>
 </Project>
