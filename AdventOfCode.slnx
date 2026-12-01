@@ -5,4 +5,5 @@
   <Project Path="Year2021/Year2021.csproj" />
   <Project Path="Year2022/Year2022.csproj" />
   <Project Path="Year2025/Year2025.csproj" />
+  <Project Path="Year2026/Year2026.csproj" />
 </Solution>
