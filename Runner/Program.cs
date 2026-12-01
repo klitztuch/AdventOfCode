@@ -8,7 +8,7 @@ using Runner;
 //   Runner all             -> every day of every year
 //   Runner <year>          -> all days of one year
 //   Runner <year> <day>    -> a single day
-// Input is read from Input/<year>/day<day>.txt.
+// Input is read from Input/<year>/day<day>.txt, answers are checked against Input/<year>/day<day>.answers.
 
 var days = DiscoverDays();
 if (days.Count == 0)
@@ -59,27 +59,34 @@ static void Run(DayInfo info)
 {
     Console.WriteLine($"Day {info.Day}");
 
-    var inputPath = Path.Combine(AppContext.BaseDirectory, "Input", info.Year.ToString(), $"day{info.Day}.txt");
-    if (!File.Exists(inputPath))
+    var files = new PuzzleFiles(info.Year, info.Day);
+    var input = files.ReadInput();
+    if (input is null)
     {
-        Console.WriteLine($"  Missing input: {Path.GetRelativePath(AppContext.BaseDirectory, inputPath)}");
+        Console.WriteLine($"  Missing input: {Path.GetRelativePath(AppContext.BaseDirectory, files.InputPath)}");
         return;
     }
 
-    var input = File.ReadAllText(inputPath);
     var solution = (IDay)Activator.CreateInstance(info.Type)!;
 
-    RunPart("Part 1", () => solution.Part1(input));
-    RunPart("Part 2", () => solution.Part2(input));
+    RunPart("Part 1", () => solution.Part1(input), files.ReadAnswer(1));
+    RunPart("Part 2", () => solution.Part2(input), files.ReadAnswer(2));
 }
 
-static void RunPart(string name, Func<Answer> part)
+static void RunPart(string name, Func<Answer> part, string? expected)
 {
     var sw = Stopwatch.StartNew();
     try
     {
         var answer = part();
-        Console.WriteLine($"  {name}: {answer,-20} ({sw.Elapsed.TotalMilliseconds:F1} ms)");
+        var elapsed = sw.Elapsed.TotalMilliseconds;
+        var check = expected switch
+        {
+            null => "",
+            _ when expected == answer.Value => " ✓",
+            _ => $" ✗ (expected {expected})",
+        };
+        Console.WriteLine($"  {name}: {answer,-20} ({elapsed:F1} ms){check}");
     }
     catch (NotImplementedException)
     {
