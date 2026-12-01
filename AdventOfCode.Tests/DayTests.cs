@@ -32,7 +32,7 @@ public abstract class DayTests<TDay> where TDay : IDay, new()
     protected string Example(string name = "example")
     {
         var example = Files.ReadExample(name);
-        Assert.SkipWhen(example is null, $"Example file missing: {Files.ExamplePath(name)}");
+        Assert.SkipWhen(string.IsNullOrWhiteSpace(example), $"Example file missing or empty: {Files.ExamplePath(name)}");
         return example;
     }
 

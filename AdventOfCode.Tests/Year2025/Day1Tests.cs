@@ -2,4 +2,17 @@ using Year2025.Day1;
 
 namespace AdventOfCode.Tests.Year2025;
 
-public class Day1Tests : DayTests<Solution>;
+public class Day1Tests : DayTests<Solution>
+{
+    [Fact]
+    public void Part1_Example()
+    {
+        Assert.Equal("3", CreateSolution().Part1(Example()).Value);
+    }
+
+    [Fact]
+    public void Part2_Example()
+    {
+        Assert.Equal("6", CreateSolution().Part2(Example()).Value);
+    }
+}
