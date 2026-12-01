@@ -1,10 +1,10 @@
 namespace AdventOfCode.Tests;
 
 /// <summary>
-///     Base class for the tests of one day. Derive from it to get the input tests for free:
-///     they compare the solution against the confirmed answers in <c>Input/{year}/day{day}.answers</c>
-///     and are skipped when the input or the answer is missing.
-///     Add example tests in the derived class using <see cref="Example" />.
+///     Base class for the tests of one day. Provides access to the local puzzle files of the day
+///     under test. Missing or empty files skip the test instead of failing it.
+///     The facts themselves live in the derived class and call the solution directly, so that
+///     "Find Usages" on a solution only lists the tests of that day.
 /// </summary>
 public abstract class DayTests<TDay> where TDay : IDay, new()
 {
@@ -16,19 +16,7 @@ public abstract class DayTests<TDay> where TDay : IDay, new()
         return new TDay();
     }
 
-    [Fact]
-    public void Part1_Input()
-    {
-        AssertInput(1, (solution, input) => solution.Part1(input));
-    }
-
-    [Fact]
-    public void Part2_Input()
-    {
-        AssertInput(2, (solution, input) => solution.Part2(input));
-    }
-
-    /// <summary>Reads an example file (<c>day{day}.{name}.txt</c>), skipping the test if it does not exist.</summary>
+    /// <summary>Reads an example file (<c>day{day}.{name}.txt</c>), skipping the test if it is missing or empty.</summary>
     protected string Example(string name = "example")
     {
         var example = Files.ReadExample(name);
@@ -36,14 +24,19 @@ public abstract class DayTests<TDay> where TDay : IDay, new()
         return example;
     }
 
-    private void AssertInput(int part, Func<TDay, string, Answer> run)
+    /// <summary>Reads the personal puzzle input (<c>day{day}.txt</c>), skipping the test if it is missing.</summary>
+    protected string Input()
     {
         var input = Files.ReadInput();
         Assert.SkipWhen(input is null, $"Input missing: {Files.InputPath}");
+        return input;
+    }
 
+    /// <summary>Reads the confirmed answer of a part from <c>day{day}.answers</c>, skipping the test if there is none.</summary>
+    protected string ExpectedAnswer(int part)
+    {
         var expected = Files.ReadAnswer(part);
         Assert.SkipWhen(expected is null, $"No confirmed answer for part {part} in {Files.AnswersPath}");
-
-        Assert.Equal(expected, run(CreateSolution(), input).Value);
+        return expected;
     }
 }
